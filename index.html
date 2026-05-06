@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempos de Transformação — História do Início do Século XX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sepia-dark: #2C1A0E;
+    --sepia-mid: #5C3D1E;
+    --sepia-warm: #8B6340;
+    --sepia-light: #C4A882;
+    --sepia-pale: #F0E6D3;
+    --sepia-cream: #FAF5EC;
+    --gold-matte: #B8960C;
+    --gold-bright: #D4A017;
+    --gold-pale: #E8D5A3;
+    --navy: #1A2744;
+    --navy-mid: #2D4270;
+    --navy-light: #4A6FA5;
+    --red-vintage: #8B2020;
+    --green-vintage: #2D5A27;
+    --text-main: #2C1A0E;
+    --text-light: #6B4C2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--sepia-cream);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px; height: 100vh;
+    background: var(--navy);
+    background-image: linear-gradient(180deg, var(--sepia-dark) 0%, var(--navy) 50%, var(--sepia-dark) 100%);
+    border-right: 2px solid var(--gold-matte);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: translateX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(184,150,12,0.3);
+    text-align: center;
+  }
+
+  .sidebar-logo .logo-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold-matte);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .sidebar-logo .logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--sepia-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .sidebar-nav { padding: 16px 0; flex: 1; }
+
+  .nav-chapter {
+    padding: 12px 20px 6px;
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    border-bottom: 1px solid rgba(184,150,12,0.2);
+    margin-bottom: 4px;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 8px 20px 8px 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--sepia-light);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    line-height: 1.3;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--gold-bright);
+    border-left-color: var(--gold-bright);
+    background: rgba(184,150,12,0.08);
+    padding-left: 32px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(184,150,12,0.2);
+    font-size: 11px;
+    color: var(--sepia-warm);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--sepia-dark);
+    border: 1px solid var(--gold-matte);
+    padding: 10px;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--gold-matte);
+    transition: all 0.3s;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--sepia-dark) 0%, var(--navy) 40%, var(--sepia-mid) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(184,150,12,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 80% 20%, rgba(74,111,165,0.1) 0%, transparent 60%);
+  }
+
+  .hero-border {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(184,150,12,0.25);
+    pointer-events: none;
+  }
+  .hero-border::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(184,150,12,0.12);
+  }
+
+  /* Corner ornaments */
+  .corner { position: absolute; width: 40px; height: 40px; }
+  .corner-tl { top: 24px; left: 24px; border-top: 2px solid var(--gold-matte); border-left: 2px solid var(--gold-matte); }
+  .corner-tr { top: 24px; right: 24px; border-top: 2px solid var(--gold-matte); border-right: 2px solid var(--gold-matte); }
+  .corner-bl { bottom: 24px; left: 24px; border-bottom: 2px solid var(--gold-matte); border-left: 2px solid var(--gold-matte); }
+  .corner-br { bottom: 24px; right: 24px; border-bottom: 2px solid var(--gold-matte); border-right: 2px solid var(--gold-matte); }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 750px;
+  }
+
+  .hero-overline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero-overline::before, .hero-overline::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 1px;
+    background: var(--gold-matte);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 900;
+    color: var(--sepia-pale);
+    line-height: 0.95;
+    margin-bottom: 20px;
+    text-shadow: 2px 4px 20px rgba(0,0,0,0.5);
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-bright);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--sepia-light);
+    margin-bottom: 36px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .hero-chapters {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .chapter-pill {
+    padding: 10px 24px;
+    border: 1px solid rgba(184,150,12,0.5);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold-pale);
+    cursor: pointer;
+    transition: all 0.3s;
+    background: rgba(184,150,12,0.05);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+  .chapter-pill:hover {
+    background: var(--gold-matte);
+    color: var(--sepia-dark);
+    border-color: var(--gold-matte);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184,150,12,0.3);
+  }
+
+  /* ── SECTION BASE ── */
+  .section {
+    padding: 80px 60px;
+    position: relative;
+  }
+  .section:nth-child(even) {
+    background: rgba(196,168,130,0.06);
+  }
+
+  .section-header {
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(184,150,12,0.08);
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .chapter-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .chapter-label::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: var(--gold-matte);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--sepia-dark);
+    position: relative;
+    z-index: 1;
+    line-height: 1.15;
+    max-width: 700px;
+  }
+
+  .section-intro {
+    font-family: 'IM Fell English', serif;
+    font-size: 18px;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 16px;
+    max-width: 650px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TOPIC CARD ── */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-bottom: 50px;
+  }
+
+  .topic-card {
+    background: var(--sepia-cream);
+    border: 1px solid var(--sepia-light);
+    border-top: 3px solid var(--gold-matte);
+    padding: 28px;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-matte), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(44,26,14,0.12);
+    border-color: var(--gold-matte);
+  }
+  .topic-card:hover::before { transform: scaleX(1); }
+
+  .topic-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--sepia-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .topic-text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-light);
+  }
+
+  .topic-text strong {
+    color: var(--sepia-dark);
+    font-weight: 600;
+  }
+
+  /* ── IMAGE PLACEHOLDER ── */
+  .img-placeholder {
+    background: linear-gradient(135deg, var(--sepia-pale) 0%, var(--gold-pale) 100%);
+    border: 1px solid var(--sepia-light);
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(184,150,12,0.04) 10px,
+      rgba(184,150,12,0.04) 20px
+    );
+  }
+  .img-placeholder .ph-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+  .img-placeholder .ph-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sepia-warm);
+    font-style: italic;
+  }
+
+  /* ── CURIOSITY BOX ── */
+  .curiosity-box {
+    background: var(--navy);
+    border-left: 4px solid var(--gold-matte);
+    padding: 24px 28px;
+    margin: 30px 0;
+    position: relative;
+  }
+  .curiosity-box::before {
+    content: '✦ Você Sabia?';
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .curiosity-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--sepia-pale);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .curiosity-box strong { color: var(--gold-bright); font-style: normal; }
+
+  /* ── DIVIDER ── */
+  .ornamental-divider {
+    text-align: center;
+    margin: 50px 0;
+    color: var(--gold-matte);
+    font-size: 18px;
+    letter-spacing: 12px;
+    opacity: 0.6;
+  }
+
+  /* ── GLOSSARY ── */
+  .glossary-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .gloss-term {
+    background: var(--sepia-pale);
+    border: 1px solid var(--sepia-light);
+    padding: 6px 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: underline dotted;
+    position: relative;
+  }
+  .gloss-term:hover { background: var(--gold-pale); border-color: var(--gold-matte); }
+
+  /* ── GLOSSARY MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,26,14,0.7);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--sepia-cream);
+    border: 1px solid var(--gold-matte);
+    max-width: 500px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .modal-box::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(184,150,12,0.2);
+    pointer-events: none;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--sepia-warm);
+  }
+  .modal-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--sepia-dark);
+    margin-bottom: 6px;
+  }
+  .modal-etym {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    margin-bottom: 16px;
+  }
+  .modal-def {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-light);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section {
+    background: var(--sepia-dark);
+    padding: 70px 60px;
+    position: relative;
+  }
+  .timeline-section .section-title { color: var(--sepia-pale); }
+  .timeline-section .chapter-label { color: var(--gold-matte); }
+  .timeline-section .section-intro { color: var(--sepia-light); }
+
+  .timeline {
+    position: relative;
+    margin-top: 50px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold-matte), var(--navy-light), var(--gold-matte));
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+  .timeline-item:nth-child(odd) .tl-content { text-align: right; }
+
+  .tl-content {
+    flex: 1;
+    padding: 0 20px;
+  }
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold-matte);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .tl-event {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sepia-pale);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: var(--sepia-light);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold-matte);
+    border: 3px solid var(--sepia-dark);
+    box-shadow: 0 0 0 2px var(--gold-matte);
+    top: 8px;
+  }
+
+  .tl-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+    border: 1px solid;
+  }
+  .tl-tag.brasil { color: var(--green-vintage); border-color: var(--green-vintage); }
+  .tl-tag.mundo { color: var(--navy-light); border-color: var(--navy-light); }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sepia-dark) 100%);
+    padding: 60px;
+    margin-top: 50px;
+  }
+  .quiz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--sepia-pale);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .quiz-subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-matte);
+    margin-bottom: 36px;
+  }
+  .quiz-question {
+    background: rgba(250,245,236,0.06);
+    border: 1px solid rgba(184,150,12,0.2);
+    padding: 28px;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--gold-matte);
+  }
+  .quiz-q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--sepia-pale);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    border: 1px solid rgba(196,168,130,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    color: var(--sepia-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+  }
+  .quiz-option:hover { border-color: var(--gold-matte); background: rgba(184,150,12,0.08); color: var(--sepia-pale); }
+  .quiz-option.correct { border-color: #4CAF50; background: rgba(76,175,80,0.15); color: #A5D6A7; }
+  .quiz-option.wrong { border-color: var(--red-vintage); background: rgba(139,32,32,0.15); color: #EF9A9A; }
+  .quiz-option.disabled { pointer-events: none; }
+  .quiz-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-matte);
+    flex-shrink: 0;
+    width: 20px;
+  }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-style: italic;
+    display: none;
+    line-height: 1.5;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(76,175,80,0.1); color: #A5D6A7; border-left: 3px solid #4CAF50; }
+  .quiz-feedback.err { background: rgba(139,32,32,0.1); color: #EF9A9A; border-left: 3px solid var(--red-vintage); }
+
+  /* ── CHAPTER COLOR ACCENTS ── */
+  .ch1 .chapter-label, .ch1 .topic-card { border-top-color: var(--red-vintage); }
+  .ch1 .chapter-label { color: var(--red-vintage); }
+  .ch1 .chapter-label::after { background: var(--red-vintage); }
+  .ch1 .chapter-num { color: rgba(139,32,32,0.08); }
+
+  .ch2 .chapter-label { color: var(--green-vintage); }
+  .ch2 .chapter-label::after { background: var(--green-vintage); }
+  .ch2 .topic-card { border-top-color: var(--green-vintage); }
+  .ch2 .chapter-num { color: rgba(45,90,39,0.08); }
+
+  .ch3 .chapter-label { color: var(--navy-light); }
+  .ch3 .chapter-label::after { background: var(--navy-light); }
+  .ch3 .topic-card { border-top-color: var(--navy-light); }
+  .ch3 .chapter-num { color: rgba(26,39,68,0.08); }
+
+  /* ── HIGHLIGHT BAR ── */
+  .highlight-bar {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-matte);
+    padding: 20px 28px;
+    margin: 24px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .highlight-bar .hb-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .highlight-bar .hb-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--sepia-dark);
+    line-height: 1.65;
+  }
+  .highlight-bar .hb-text strong { color: var(--navy); }
+
+  /* ── TWO-COL LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin: 30px 0;
+  }
+
+  /* ── CHAPTER 2 CONTRAST BOX ── */
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--sepia-light);
+    margin: 30px 0;
+    overflow: hidden;
+  }
+  .contrast-col {
+    padding: 30px;
+  }
+  .contrast-col.rich {
+    background: linear-gradient(135deg, var(--gold-pale), var(--sepia-pale));
+    border-right: 2px solid var(--sepia-light);
+  }
+  .contrast-col.poor {
+    background: linear-gradient(135deg, var(--sepia-dark), var(--navy));
+  }
+  .contrast-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid;
+  }
+  .contrast-col.rich .contrast-col-title { color: var(--sepia-dark); border-color: var(--sepia-light); }
+  .contrast-col.poor .contrast-col-title { color: var(--gold-pale); border-color: rgba(184,150,12,0.3); }
+  .contrast-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .contrast-col li {
+    padding: 6px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .contrast-col.rich li { color: var(--text-main); }
+  .contrast-col.poor li { color: var(--sepia-light); }
+  .contrast-col.rich li::before { content: '✦'; color: var(--gold-matte); font-size: 10px; margin-top: 4px; }
+  .contrast-col.poor li::before { content: '◆'; color: var(--red-vintage); font-size: 10px; margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--sepia-dark);
+    border-top: 2px solid var(--gold-matte);
+    padding: 50px 60px;
+    text-align: center;
+  }
+  footer .ft-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-matte);
+    margin-bottom: 12px;
+  }
+  footer p {
+    font-size: 14px;
+    color: var(--sepia-light);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 8px;
+  }
+  footer .ft-sep {
+    margin: 30px auto;
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-matte), transparent);
+  }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px; height: 44px;
+    background: var(--gold-matte);
+    color: var(--sepia-dark);
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    transition: all 0.2s;
+  }
+  .scroll-top:hover { transform: translateY(-3px); background: var(--gold-bright); }
+  .scroll-top.show { display: flex; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 2px var(--gold-matte), 0 0 0 4px rgba(184,150,12,0.2); }
+    50% { box-shadow: 0 0 0 2px var(--gold-matte), 0 0 0 8px rgba(184,150,12,0.1); }
+  }
+  .tl-dot { animation: pulse-dot 2s ease infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .hamburger { display: flex; }
+    .section { padding: 60px 24px; }
+    .timeline-section { padding: 60px 24px; }
+    .quiz-section { padding: 40px 24px; }
+    footer { padding: 40px 24px; }
+    .hero { padding: 80px 24px; }
+    .two-col { grid-template-columns: 1fr; }
+    .contrast-grid { grid-template-columns: 1fr; }
+    .contrast-col.rich { border-right: none; border-bottom: 2px solid var(--sepia-light); }
+    .timeline::before { left: 20px; }
+    .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; padding-left: 50px; }
+    .timeline-item:nth-child(odd) .tl-content { text-align: left; }
+    .tl-dot { left: 20px; }
+    .chapter-num { font-size: 80px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 36px; }
+    .hero-border { inset: 10px; }
+    .corner { width: 20px; height: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-year">1900<br><span style="font-size:24px;opacity:.6">—</span><br>1920</div>
+    <div class="logo-sub">Tempos de Transformação</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-chapter">Início</div>
+    <a href="#hero" class="nav-link">Página Inicial</a>
+    <a href="#timeline" class="nav-link">Linha do Tempo</a>
+
+    <div class="nav-chapter">Capítulo I</div>
+    <a href="#cap1" class="nav-link">Brasil e seus Contrastes</a>
+    <a href="#modernizacao" class="nav-link">A Modernização das Cidades</a>
+    <a href="#conflitos-urbanos" class="nav-link">Conflitos Sociais Urbanos</a>
+    <a href="#conflitos-rurais" class="nav-link">Conflitos Rurais</a>
+    <a href="#cafe-leite" class="nav-link">Política do Café com Leite</a>
+    <a href="#quiz1" class="nav-link">Quiz — Cap. I</a>
+
+    <div class="nav-chapter">Capítulo II</div>
+    <a href="#cap2" class="nav-link">A Sociedade da Borracha</a>
+    <a href="#boom" class="nav-link">O Boom da Amazônia</a>
+    <a href="#desigualdade" class="nav-link">Desigualdade no Seringal</a>
+    <a href="#geopolitica" class="nav-link">Geopolítica — Questão do Acre</a>
+    <a href="#declinio" class="nav-link">O Declínio</a>
+    <a href="#quiz2" class="nav-link">Quiz — Cap. II</a>
+
+    <div class="nav-chapter">Capítulo III</div>
+    <a href="#cap3" class="nav-link">A Primeira Guerra Mundial</a>
+    <a href="#antecedentes" class="nav-link">Antecedentes</a>
+    <a href="#conflito" class="nav-link">O Conflito</a>
+    <a href="#reflexos-br" class="nav-link">Reflexos no Brasil</a>
+    <a href="#consequencias" class="nav-link">Consequências Globais</a>
+    <a href="#quiz3" class="nav-link">Quiz — Cap. III</a>
+
+    <div class="nav-chapter">Extras</div>
+    <a href="#glossario" class="nav-link">Glossário</a>
+  </div>
+  <div class="sidebar-footer">
+    Material didático · Ensino Médio / Pré-Vestibular
+  </div>
+</nav>
+
+<button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-border"></div>
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="hero-content">
+      <div class="hero-overline">História · Brasil e Mundo</div>
+      <h1 class="hero-title fade-up">Tempos de<em>Transformação</em></h1>
+      <p class="hero-subtitle fade-up delay-1">
+        Entre revoluções urbanas e guerras globais, o início do século XX redesenhou o Brasil e o mundo. Explore os conflitos, as ambições e as contradições de uma era que ainda ecoa no presente.
+      </p>
+      <div class="hero-chapters fade-up delay-2">
+        <a href="#cap1" class="chapter-pill">I · Brasil e seus Contrastes</a>
+        <a href="#cap2" class="chapter-pill">II · A Sociedade da Borracha</a>
+        <a href="#cap3" class="chapter-pill">III · A Primeira Guerra Mundial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE GLOBAL -->
+  <section class="timeline-section" id="timeline">
+    <div class="chapter-label">Cronologia Comparada</div>
+    <h2 class="section-title" style="color:var(--sepia-pale)">Brasil e Mundo<br>em Paralelo</h2>
+    <p class="section-intro">Eventos que moldaram duas realidades ao mesmo tempo.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-content">
+          <div class="tl-tag brasil">Brasil</div>
+          <div class="tl-year">1897</div>
+          <div class="tl-event">Fim da Guerra de Canudos</div>
+          <div class="tl-desc">Destruição de Canudos após quatro expedições militares; Antônio Conselheiro morre.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-tag mundo">Mundo</div>
+          <div class="tl-year">1899–1902</div>
+          <div class="tl-event">Guerra dos Bôeres — África do Sul</div>
+          <div class="tl-desc">O imperialismo britânico impõe-se sobre os colonos holandeses em solo africano.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content">
+          <div class="tl-tag brasil">Brasil</div>
+          <div class="tl-year">1903</div>
+          <div class="tl-event">Tratado de Petrópolis — Acre</div>
+          <div class="tl-desc">Brasil incorpora o Acre pela diplomacia de Barão do Rio Branco, pagando 2 milhões de libras à Bolívia.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-tag mundo">Mundo</div>
+          <div class="tl-year">1904–1905</div>
+          <div class="tl-event">Guerra Russo-Japonesa</div>
+          <div class="tl-desc">Primeira derrota de uma potência europeia por um país asiático; marco do surgimento do Japão moderno.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content">
+          <div class="tl-tag brasil">Brasil</div>
+          <div class="tl-year">1904</div>
+          <div class="tl-event">Revolta da Vacina — Rio de Janeiro</div>
+          <div class="tl-desc">A vacinação obrigatória contra a varíola desencadeia uma revolta popular de cinco dias na capital.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-tag mundo">Mundo</div>
+          <div class="tl-year">1914</div>
+          <div class="tl-event">Assassinato do Arquiduque Franz Ferdinand</div>
+          <div class="tl-desc">O estopim em Sarajevo acende o barril de pólvora das alianças europeias e lança o mundo em guerra.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content">
+          <div class="tl-tag brasil">Brasil</div>
+          <div class="tl-year">1910</div>
+          <div class="tl-event">Revolta da Chibata</div>
+          <div class="tl-desc">Marinheiros negros sob liderança de João Cândido amotinam-se contra os castigos corporais na Marinha.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-tag mundo">Mundo</div>
+          <div class="tl-year">1917</div>
+          <div class="tl-event">Revolução Russa &amp; Entrada dos EUA na Guerra</div>
+          <div class="tl-desc">Dois eventos que alteram definitivamente o equilíbrio de forças e o rumo do conflito mundial.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content">
+          <div class="tl-tag brasil">Brasil</div>
+          <div class="tl-year">1917–1918</div>
+          <div class="tl-event">Brasil declara guerra à Alemanha</div>
+          <div class="tl-desc">Após afundamento de navios mercantes, o Brasil envia missão médica à Europa e cresce industrialmente.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-content"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-tag mundo">Mundo</div>
+          <div class="tl-year">1919</div>
+          <div class="tl-event">Tratado de Versalhes</div>
+          <div class="tl-desc">A paz punitiva que humilhou a Alemanha e plantou as sementes do próximo conflito mundial.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CAPÍTULO 1 ═══════════════════════════ -->
+  <section class="section ch1" id="cap1">
+    <div class="section-header">
+      <div class="chapter-num">I</div>
+      <div class="chapter-label">Capítulo I</div>
+      <h2 class="section-title">Brasil e seus<br>Contrastes</h2>
+      <p class="section-intro">
+        O amanhecer do século XX encontrou um Brasil dividido: cidades que sonhavam com a modernidade europeia, enquanto seus campos sangravam em revoltas esquecidas.
+      </p>
+    </div>
+
+    <!-- 1.1 -->
+    <div id="modernizacao">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">
+        ⟡ A Modernização das Cidades
+      </h3>
+      <p class="topic-text" style="max-width:750px;margin-bottom:20px;">
+        Às vésperas do século XX, o Rio de Janeiro era um paradoxo. Capital da República mais jovem do continente, a cidade ostentava mansões e bondes elétricos ao lado de cortiços alagados e epidemias recorrentes. O governo precisava, urgentemente, mostrar ao mundo que o Brasil havia "civilizado".
+      </p>
+
+      <div class="two-col">
+        <div>
+          <div class="topic-card">
+            <span class="topic-icon">🏗️</span>
+            <div class="topic-title">A Reforma Pereira Passos — "O Bota-Abaixo"</div>
+            <p class="topic-text">
+              Entre 1902 e 1906, o prefeito Francisco Pereira Passos promoveu uma <strong>radical transformação urbana</strong> no Rio de Janeiro. Inspirado em Paris (mais especificamente nas reformas do Barão Haussmann), Passos alargou e asfaltou avenidas, demoliu o morro do Castelo e criou a imponente <strong>Avenida Central</strong> (hoje Avenida Rio Branco).
+            </p>
+          </div>
+          <div class="curiosity-box" style="margin-top:16px;">
+            <p>Mais de <strong>20 mil habitações</strong> foram demolidas durante o "Bota-Abaixo", expulsando trabalhadores pobres e ex-escravizados para os morros e subúrbios. A especulação imobiliária triplicou o preço dos aluguéis no centro em apenas dois anos.</p>
+          </div>
+        </div>
+        <div>
+          <div class="img-placeholder" style="height:220px;">
+            <div class="ph-icon">🖼️</div>
+            <div class="ph-label">Fotografia histórica: Avenida Central em construção (c. 1904)<br>Fonte sugerida: Arquivo Nacional / Instituto Moreira Salles</div>
+          </div>
+          <div class="highlight-bar" style="margin-top:16px;">
+            <div class="hb-icon">📌</div>
+            <div class="hb-text">A sanitarista <strong>Oswaldo Cruz</strong> atuou em paralelo às obras, promovendo campanhas de erradicação da febre amarela, varíola e peste bubônica — usando métodos que gerariam enorme resistência popular.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 1.2 -->
+    <div id="conflitos-urbanos">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">
+        ⟡ Conflitos Sociais Urbanos
+      </h3>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">💉</span>
+          <div class="topic-title">Revolta da Vacina (1904)</div>
+          <p class="topic-text">
+            Em novembro de 1904, o decreto de <strong>vacinação obrigatória</strong> contra a varíola — que permitia a entrada forçada de agentes de saúde nas residências — foi a faísca que faltava. Durante cinco dias, o Rio entrou em caos: bondes virados, postes derrubados, barricadas nas ruas. A revolta uniu populares, militares positivistas e políticos oposicionistas, cada grupo com sua agenda. O governo suspendeu o decreto, mas continuou a vacinação.
+          </p>
+          <div class="curiosity-box" style="margin:12px 0 0;">
+            <p>A Revolta da Vacina não foi contra a vacina em si, mas contra o <strong>autoritarismo</strong> de um Estado que não dialogava com a população pobre que mais sofria com as demolições e as epidemias.</p>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <span class="topic-icon">⚓</span>
+          <div class="topic-title">Revolta da Chibata (1910)</div>
+          <p class="topic-text">
+            Em novembro de 1910, <strong>João Cândido Felisberto</strong> — o "Almirante Negro" — liderou o maior motim da Marinha brasileira. Cerca de 2.400 marinheiros, a maioria negra, tomaram os couraçados Minas Gerais, São Paulo e Deodoro. Sua reivindicação era simples e urgente: o fim dos <strong>castigos corporais</strong> (chibatadas) que a Marinha ainda aplicava, 22 anos após a abolição da escravidão.
+          </p>
+          <div class="curiosity-box" style="margin:12px 0 0;">
+            <p>O Congresso aprovou a anistia dos revoltosos. Dias depois, o governo traiu o acordo: ordenou a prisão dos líderes. João Cândido foi internado num hospício por meses. Seu processo de <strong>anistia histórica</strong> só veio em 2008.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 1.3 -->
+    <div id="conflitos-rurais">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">
+        ⟡ Conflitos Rurais e Messianismo
+      </h3>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">🌵</span>
+          <div class="topic-title">Guerra de Canudos (1896–1897)</div>
+          <p class="topic-text">
+            No sertão da Bahia, um beato chamado <strong>Antônio Vicente Mendes Maciel</strong> — o "Antônio Conselheiro" — fundou um arraial autossuficiente chamado Belo Monte, que ficaria conhecido como <strong>Canudos</strong>. Em poucos anos, atraiu mais de 25.000 pessoas: flagelados da seca, ex-escravizados, camponeses sem terra.
+          </p>
+          <p class="topic-text" style="margin-top:10px;">
+            A República, pressionada por fazendeiros e pela Igreja, enxergou em Canudos uma <strong>ameaça monarquista</strong>. Quatro expedições militares foram necessárias para destruir o arraial. A última, com 10.000 soldados, arrasou Canudos casa por casa. Quase não houve sobreviventes.
+          </p>
+          <div class="highlight-bar" style="margin-top:12px;">
+            <div class="hb-icon">📖</div>
+            <div class="hb-text">O jornalista <strong>Euclides da Cunha</strong> cobriu a guerra e depois escreveu <em>Os Sertões</em> (1902), um clássico que desnudou o abandono do sertanejo e a violência do Estado.</div>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <span class="topic-icon">🌲</span>
+          <div class="topic-title">Guerra do Contestado (1912–1916)</div>
+          <p class="topic-text">
+            No sul do Brasil, nos estados de Santa Catarina e Paraná, uma disputa territorial sobre uma faixa de terra (o "Contestado") se transformou em guerra. O catalisador foi o profeta <strong>José Maria</strong> e, depois de sua morte, seus seguidores "virgens" que lutavam sob o comando espiritual de líderes messiânicos.
+          </p>
+          <p class="topic-text" style="margin-top:10px;">
+            Camponeses expulsos pela estrada de ferro americana (Brazil Railway Company) e pela exploração madeireira formaram redutos que resistiram ao Exército por quatro anos. Estimam-se <strong>20.000 mortos</strong>.
+          </p>
+          <div class="curiosity-box" style="margin-top:12px;">
+            <p>A Brazil Railway Company, ao construir a ferrovia, <strong>expropriou terras</strong> de populações que viviam há gerações na região. A empresa era de capital americano e tinha concessão do governo para explorar madeira ao longo dos trilhos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-placeholder" style="height:180px;">
+        <div class="ph-icon">🗺️</div>
+        <div class="ph-label">Infográfico sugerido: Mapa do Brasil destacando as regiões de Canudos (BA) e do Contestado (SC/PR)<br>com setas indicando as expedições militares</div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 1.4 -->
+    <div id="cafe-leite">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">
+        ⟡ A Política do Café com Leite
+      </h3>
+      <p class="topic-text" style="max-width:760px;margin-bottom:20px;">
+        A Primeira República (1889–1930) foi dominada pelos grandes proprietários rurais. O sistema político era controlado por uma <strong>oligarquia</strong> que girava em torno dos estados mais ricos: São Paulo (o café) e Minas Gerais (o leite e o gado). Daí o nome popular.
+      </p>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">👑</span>
+          <div class="topic-title">O Coronelismo</div>
+          <p class="topic-text">
+            O <strong>coronel</strong> era o grande fazendeiro local que controlava a vida econômica, social e política de uma cidade ou região inteira. Ele concedia emprego, resolvia dívidas e protegia os moradores — em troca de fidelidade absoluta nas eleições.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🗳️</span>
+          <div class="topic-title">O Voto de Cabresto</div>
+          <p class="topic-text">
+            Em um país sem voto secreto e com alta taxa de analfabetismo, o coronel simplesmente dizia aos seus "dependentes" em quem votar. Era o <strong>voto de cabresto</strong>: o eleitor era conduzido como um animal preso. A fraude eleitoral completava o sistema, numa prática chamada <strong>"bico de pena"</strong>.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🔄</span>
+          <div class="topic-title">A Política dos Governadores</div>
+          <p class="topic-text">
+            O presidente da República apoiava os governadores estaduais, que por sua vez apoiavam os coronéis locais. Em troca, todos garantiam votos ao governo federal. Era uma cadeia de favores que mantinha as elites no poder e excluía a grande maioria da população.
+          </p>
+        </div>
+      </div>
+
+      <div class="curiosity-box">
+        <p>O termo <strong>"Café com Leite"</strong> é didático, mas historiadores modernos questionam se o acordo entre SP e MG era tão rígido quanto se ensinou. Na prática, havia disputas e tensões frequentes entre as oligarquias dos dois estados.</p>
+      </div>
+
+      <div class="img-placeholder" style="height:160px;margin-top:20px;">
+        <div class="ph-icon">🧠</div>
+        <div class="ph-label">Mapa mental sugerido: "A Pirâmide do Poder na Primeira República"<br>Presidente → Governadores → Coronéis → Eleitores (voto de cabresto)</div>
+      </div>
+    </div>
+
+    <!-- GLOSSÁRIO CAP 1 -->
+    <div style="margin-top:40px;">
+      <h4 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--sepia-warm);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Termos-Chave — Clique para ver a definição</h4>
+      <div class="glossary-terms">
+        <span class="gloss-term" onclick="openGloss('oligarquia')">Oligarquia</span>
+        <span class="gloss-term" onclick="openGloss('messianismo')">Messianismo</span>
+        <span class="gloss-term" onclick="openGloss('coronelismo')">Coronelismo</span>
+        <span class="gloss-term" onclick="openGloss('belle-epoque')">Belle Époque</span>
+        <span class="gloss-term" onclick="openGloss('laissez-faire')">Laissez-faire</span>
+      </div>
+    </div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-section" id="quiz1">
+      <div class="quiz-title">✎ Quiz de Fixação</div>
+      <div class="quiz-subtitle">Capítulo I — Brasil e seus Contrastes</div>
+
+      <div class="quiz-question" data-correct="b">
+        <div class="quiz-q-text">1. A chamada Reforma Pereira Passos ficou conhecida como "Bota-Abaixo" porque:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','b','q1')"><span class="quiz-letter">A</span>O prefeito derrubou o governo federal em um golpe republicano.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','b','q1')"><span class="quiz-letter">B</span>A reforma implicou a demolição de milhares de habitações populares no centro do Rio de Janeiro.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','b','q1')"><span class="quiz-letter">C</span>O apelido se referia à queda das tarifas de importação durante o governo.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q1">✔ Correto! A reforma demoliu mais de 20 mil habitações, expulsando a população pobre para os morros — em nome da "modernização" e do saneamento.</div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <div class="quiz-q-text">2. João Cândido liderou a Revolta da Chibata em 1910. Qual era a principal reivindicação dos marinheiros revoltosos?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','c','q2')"><span class="quiz-letter">A</span>O aumento dos salários e a redução da jornada de trabalho a bordo.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','c','q2')"><span class="quiz-letter">B</span>A compra de novos navios de guerra para equiparar a Marinha à da Argentina.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','c','q2')"><span class="quiz-letter">C</span>O fim dos castigos corporais (chibatadas), ainda aplicados décadas após a abolição da escravidão.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q2">✔ Correto! A prática das chibatadas era um resquício do período escravocrata e afetava desproporcionalmente os marinheiros negros, que eram maioria na Marinha.</div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <div class="quiz-q-text">3. Sobre o "Voto de Cabresto" na Primeira República, é correto afirmar que:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','a','q3')"><span class="quiz-letter">A</span>Era a prática pela qual o coronel controlava o voto dos seus dependentes, num sistema sem voto secreto.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','a','q3')"><span class="quiz-letter">B</span>Tratava-se de um sistema de compra de votos exclusivo das cidades, sem impacto nas zonas rurais.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','a','q3')"><span class="quiz-letter">C</span>Foi criado pela Constituição de 1891 para garantir a representação das classes trabalhadoras.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q3">✔ Correto! O coronelismo era um sistema de dominação social total: o coronel controlava emprego, crédito e votos. A ausência do voto secreto era fundamental para esse controle.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CAPÍTULO 2 ═══════════════════════════ -->
+  <section class="section ch2" id="cap2" style="background:rgba(45,90,39,0.04);">
+    <div class="section-header">
+      <div class="chapter-num">II</div>
+      <div class="chapter-label">Capítulo II</div>
+      <h2 class="section-title">A Sociedade<br>da Borracha</h2>
+      <p class="section-intro">
+        Na virada do século, a Amazônia sangrava látex branco e ouro negro. Uma fortuna construída sobre o sofrimento de milhares gerou cidades faraônicas no coração da floresta.
+      </p>
+    </div>
+
+    <!-- 2.1 -->
+    <div id="boom">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ O Boom da Amazônia</h3>
+
+      <div class="two-col">
+        <div>
+          <p class="topic-text" style="margin-bottom:16px;">
+            Entre 1870 e 1912, a Amazônia viveu seu período mais espetacular de riqueza: o <strong>Ciclo da Borracha</strong>. A invenção da vulcanização por Charles Goodyear (1844) e o boom das bicicletas e, depois, dos automóveis, transformou o látex extraído da <em>Hevea brasiliensis</em> (seringueira) no produto mais valioso do planeta.
+          </p>
+          <p class="topic-text" style="margin-bottom:16px;">
+            Manaus, capital do Amazonas, tornou-se uma das cidades mais ricas do Brasil — e do mundo. <strong>Luz elétrica, bondes, telefone</strong> e bulevares calçados surgiram no meio da floresta. Óperas europeias se apresentavam no majestoso <strong>Teatro Amazonas</strong>, inaugurado em 1896.
+          </p>
+          <div class="curiosity-box">
+            <p>O Teatro Amazonas foi construído com materiais inteiramente importados da Europa: <strong>ferro da Escócia, cerâmica de Lisboa, móveis de Paris</strong>. Sua cúpula dourada, coberta com 36.000 telhas nas cores da bandeira do Amazonas, é visível de longe no horizonte da cidade.</p>
+          </div>
+        </div>
+        <div>
+          <div class="img-placeholder" style="height:260px;">
+            <div class="ph-icon">🎭</div>
+            <div class="ph-label">Fotografia sugerida: Teatro Amazonas — Manaus (c. 1900)<br>Fonte: Biblioteca do IBGE / Arquivo do Estado do Amazonas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 2.2 -->
+    <div id="desigualdade">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ Desigualdade no Seringal</h3>
+
+      <div class="contrast-grid">
+        <div class="contrast-col rich">
+          <div class="contrast-col-title">🥂 Os Barões da Borracha</div>
+          <ul>
+            <li>Enviavam roupas sujas para lavar em Paris</li>
+            <li>Importavam champanhe e ostras da Europa</li>
+            <li>Educavam os filhos em Lisboa e Londres</li>
+            <li>Mandavam construir palacetes neoclássicos</li>
+            <li>Controlavam o aviamento: o crédito dos seringais</li>
+          </ul>
+        </div>
+        <div class="contrast-col poor">
+          <div class="contrast-col-title">⛓️ Os Seringueiros</div>
+          <ul>
+            <li>Migrantes nordestinos fugindo da seca (flagelados)</li>
+            <li>Endividados antes mesmo de chegar ao seringal</li>
+            <li>Proibidos de cultivar roças para se alimentar</li>
+            <li>Submetidos a um regime de semi-escravidão por dívida</li>
+            <li>Trabalhavam 14h/dia sangrado seringueiras na floresta</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-bar">
+        <div class="hb-icon">⚖️</div>
+        <div class="hb-text">O sistema do <strong>aviamento</strong> era uma armadilha: o seringalista fornecia ferramentas, alimentos e equipamentos ao seringueiro — a preços inflados — e depois descontava da produção. A dívida nunca zerava. O seringueiro nunca podia ir embora.</div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 2.3 -->
+    <div id="geopolitica">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ A Questão do Acre e o Tratado de Petrópolis</h3>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">🗺️</span>
+          <div class="topic-title">A Disputa pelo Acre</div>
+          <p class="topic-text">
+            O território do Acre pertencia formalmente à Bolívia, mas era habitado e explorado majoritariamente por brasileiros. Em 1899, a Bolívia concedeu o Acre a um consórcio americano (o <em>Bolivian Syndicate</em>), o que gerou enorme tensão com o Brasil. Em 1902, Plácido de Castro liderou uma revolução armada e tomou o território, proclamando a <strong>República Independente do Acre</strong>.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🤝</span>
+          <div class="topic-title">O Tratado de Petrópolis (1903)</div>
+          <p class="topic-text">
+            Negociado pelo <strong>Barão do Rio Branco</strong>, ministro das Relações Exteriores, o tratado foi uma obra-prima da diplomacia brasileira. O Brasil incorporou o Acre pagando <strong>2 milhões de libras esterlinas</strong> à Bolívia e assumindo compromissos com a construção da Estrada de Ferro Madeira-Mamoré — para dar escoamento à produção boliviana.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 2.4 -->
+    <div id="declinio">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ O Declínio — A Concorrência Asiática</h3>
+
+      <p class="topic-text" style="max-width:760px;margin-bottom:20px;">
+        O fim do Ciclo da Borracha chegou de forma abrupta e humilhante. Henry Wickham, um botânico britânico, tinha <strong>contrabandeado sementes de seringueira</strong> do Brasil para Kew Gardens, em Londres, em 1876. Após décadas de cultivo e pesquisa, plantações organizadas no sudeste asiático — Malásia, Ceilão, Indonésia — tornaram-se muito mais produtivas que os seringais amazônicos.
+      </p>
+
+      <div class="curiosity-box">
+        <p>Em 1912, o preço da borracha brasileira despencou. Em 1914, Manaus já entrava em colapso econômico. O que levou décadas para construir demorou apenas dois anos para ruir. Hoje, <strong>90% da borracha mundial ainda vem do sudeste asiático</strong> — graças às sementes que Wickham levou do Brasil.</p>
+      </div>
+
+      <div class="img-placeholder" style="height:160px;">
+        <div class="ph-icon">📉</div>
+        <div class="ph-label">Infográfico sugerido: Gráfico de preço da borracha 1870–1920<br>mostrando o pico (~1910) e o colapso vertiginoso com a concorrência asiática</div>
+      </div>
+    </div>
+
+    <!-- GLOSSÁRIO CAP 2 -->
+    <div style="margin-top:40px;">
+      <h4 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--sepia-warm);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Termos-Chave</h4>
+      <div class="glossary-terms">
+        <span class="gloss-term" onclick="openGloss('aviamento')">Aviamento</span>
+        <span class="gloss-term" onclick="openGloss('vulcanizacao')">Vulcanização</span>
+        <span class="gloss-term" onclick="openGloss('belle-epoque')">Belle Époque</span>
+        <span class="gloss-term" onclick="openGloss('laissez-faire')">Laissez-faire</span>
+      </div>
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-section" id="quiz2">
+      <div class="quiz-title">✎ Quiz de Fixação</div>
+      <div class="quiz-subtitle">Capítulo II — A Sociedade da Borracha</div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">1. O sistema de "aviamento" nos seringais amazônicos pode ser descrito como:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','c','q4')"><span class="quiz-letter">A</span>Um sistema cooperativo em que seringueiros e donos de seringal dividiam os lucros igualmente.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','c','q4')"><span class="quiz-letter">B</span>Um método de transporte de borracha pelos rios amazônicos usando balsas e canoas.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','c','q4')"><span class="quiz-letter">C</span>Um sistema de crédito e endividamento que mantinha os seringueiros presos ao seringal, impossibilitados de pagar suas dívidas.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q4">✔ Correto! O aviamento era uma armadilha econômica: o seringalista fornecia bens a preços abusivos e descontava da produção. A dívida era impagável, prendendo o trabalhador indefinidamente.</div>
+      </div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">2. O declínio do ciclo da borracha amazônica deveu-se principalmente a:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','b','q5')"><span class="quiz-letter">A</span>Uma praga que destruiu as seringueiras na Amazônia, tornando a extração do látex inviável.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','b','q5')"><span class="quiz-letter">B</span>À concorrência das plantações asiáticas, desenvolvidas a partir de sementes contrabandeadas do Brasil por Henry Wickham.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','b','q5')"><span class="quiz-letter">C</span>Ao fim da invenção do automóvel, que reduziu a demanda global por borracha para pneus.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q5">✔ Correto! As plantações do sudeste asiático, mais organizadas e produtivas, derrubaram os preços e tornaram a borracha amazônica inviável economicamente a partir de 1912.</div>
+      </div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">3. O Tratado de Petrópolis (1903) foi importante porque:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','a','q6')"><span class="quiz-letter">A</span>Incorporou o Acre ao território brasileiro através de diplomacia, evitando um conflito armado com a Bolívia.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','a','q6')"><span class="quiz-letter">B</span>Declarou guerra à Bolívia após a invasão do território brasileiro pela fronteira acreana.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','a','q6')"><span class="quiz-letter">C</span>Estabeleceu o monopólio brasileiro sobre a produção de borracha na América do Sul.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q6">✔ Correto! O Barão do Rio Branco negociou brilhantemente: o Brasil pagou 2 milhões de libras e assumiu a construção da ferrovia Madeira-Mamoré em troca da incorporação do território acreano.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CAPÍTULO 3 ═══════════════════════════ -->
+  <section class="section ch3" id="cap3">
+    <div class="section-header">
+      <div class="chapter-num">III</div>
+      <div class="chapter-label">Capítulo III</div>
+      <h2 class="section-title">A Primeira<br>Guerra Mundial</h2>
+      <p class="section-intro">
+        Entre 1914 e 1918, o mundo assistiu ao colapso da "civilização europeia". Trincheiras, gás mostarda e impérios desfeitos reescreveram o mapa — e o futuro — do planeta.
+      </p>
+    </div>
+
+    <!-- 3.1 -->
+    <div id="antecedentes">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ Antecedentes — O Barril de Pólvora Europeu</h3>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">🌍</span>
+          <div class="topic-title">Imperialismo e Rivalidades</div>
+          <p class="topic-text">
+            No final do século XIX, as potências europeias disputavam ferozmente territórios na África, Ásia e Oceania. Alemanha, França e Inglaterra se chocavam em crises diplomáticas repetidas. A <strong>corrida armamentista</strong>, especialmente naval entre Grã-Bretanha e Alemanha, acelerou as tensões.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🔥</span>
+          <div class="topic-title">Nacionalismos Exacerbados</div>
+          <p class="topic-text">
+            Os Bálcãs eram chamados de "o barril de pólvora da Europa". O Império Austro-Húngaro controlava povos com identidades nacionais distintas (sérvios, croatas, bósnios) que aspiravam à independência. O <strong>pan-slavismo</strong> russo agitava ainda mais a região.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">⚔️</span>
+          <div class="topic-title">A Paz Armada e o Sistema de Alianças</div>
+          <p class="topic-text">
+            A Europa estava dividida em dois blocos: <strong>Tríplice Aliança</strong> (Alemanha, Áustria-Hungria, Itália) e <strong>Tríplice Entente</strong> (França, Rússia, Grã-Bretanha). Uma declaração de guerra ativaria automaticamente o mecanismo de alianças — como dominós caindo.
+          </p>
+        </div>
+      </div>
+
+      <div class="curiosity-box">
+        <p>O assassinato do Arquiduque <strong>Franz Ferdinand</strong> em Sarajevo (28 de junho de 1914) foi o estopim. Mas a maioria dos historiadores concorda: a guerra teria acontecido de qualquer maneira. O barril já estava cheio — qualquer centelha bastaria.</p>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 3.2 -->
+    <div id="conflito">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ O Conflito — Da Mobilização às Trincheiras</h3>
+
+      <div class="two-col">
+        <div>
+          <div class="topic-card" style="margin-bottom:16px;">
+            <span class="topic-icon">🚂</span>
+            <div class="topic-title">A Guerra de Movimento (1914)</div>
+            <p class="topic-text">
+              Todos esperavam uma guerra rápida — "estará acabada antes do Natal", diziam. A Alemanha atacou a França pelo plano Schlieffen, passando pela Bélgica neutra. Mas a resistência francesa na <strong>Batalha do Marne</strong> estancou o avanço alemão, e a guerra de movimento rapidamente se transformou em algo imprevisto e devastador.
+            </p>
+          </div>
+          <div class="topic-card">
+            <span class="topic-icon">🪖</span>
+            <div class="topic-title">A Guerra de Trincheiras (1915–1917)</div>
+            <p class="topic-text">
+              Dois lados cavaram mais de <strong>700 km de trincheiras</strong> da fronteira suíça ao Mar do Norte. A vida nas valas era um inferno de lama, ratos, piolhos e morte. Batalhas como <strong>Verdun e Somme</strong> (1916) custaram mais de 1 milhão de mortos cada — em troca de poucos quilômetros de terreno.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="highlight-bar" style="margin-bottom:16px;">
+            <div class="hb-icon">🧪</div>
+            <div class="hb-text"><strong>Novas tecnologias de guerra:</strong> gás mostarda e cloro (armas químicas), tanques de guerra, aviões de combate, metralhadoras de repetição, submarinos (U-Boots) e artilharia pesada transformaram o campo de batalha — e a natureza da guerra.</div>
+          </div>
+          <div class="img-placeholder" style="height:220px;">
+            <div class="ph-icon">🪖</div>
+            <div class="ph-label">Fotografia histórica sugerida: Soldados em trincheiras na Frente Ocidental (c. 1916)<br>Fonte: Imperial War Museum (London) — imagem de domínio público</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 3.3 -->
+    <div id="reflexos-br">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ Reflexos no Brasil</h3>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">🚢</span>
+          <div class="topic-title">A Entrada do Brasil na Guerra</div>
+          <p class="topic-text">
+            O Brasil, inicialmente neutro, declarou guerra à Alemanha em <strong>outubro de 1917</strong>, após o afundamento de navios mercantes brasileiros por submarinos alemães. A participação foi modesta: uma <strong>Missão Médica</strong> enviada à Europa e uma flotilha naval para patrulhamento no Atlântico, auxiliando os Aliados.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🏭</span>
+          <div class="topic-title">O Surto Industrial Brasileiro</div>
+          <p class="topic-text">
+            Com a Europa em guerra, as importações de produtos manufaturados despencaram. A necessidade gerou oportunidade: empresários brasileiros, principalmente em São Paulo, investiram em indústrias locais para suprir a demanda. Têxteis, alimentos processados e bens de consumo passaram a ser produzidos no país — processo chamado de <strong>substituição de importações</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="curiosity-box">
+        <p>O surto industrial da Primeira Guerra foi um <strong>impulso involuntário à industrialização brasileira</strong>. O número de estabelecimentos industriais em São Paulo quase dobrou entre 1914 e 1920. Esse crescimento criaria, mais tarde, uma nova classe operária — com suas greves, sindicatos e demandas políticas.</p>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">✦ ✦ ✦</div>
+
+    <!-- 3.4 -->
+    <div id="consequencias">
+      <h3 class="topic-title" style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:var(--sepia-dark)">⟡ Consequências Globais — O Tratado de Versalhes</h3>
+
+      <p class="topic-text" style="max-width:760px;margin-bottom:20px;">
+        Em 11 de novembro de 1918, o <strong>armistício</strong> encerrou o conflito. Mais de 17 milhões de mortos — soldados e civis — testemunhavam o preço da chamada "guerra civilizada". Em 1919, as potências vencedoras se reuniram em Paris para ditar a paz.
+      </p>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="topic-icon">📜</span>
+          <div class="topic-title">A Paz Punitiva</div>
+          <p class="topic-text">
+            O Tratado de Versalhes (1919) impôs condições humilhantes à Alemanha: pagamento de reparações de guerra astronomicas, perda de territórios, redução drástica do exército e — o mais simbólico — o <strong>artigo 231</strong>, que responsabilizava a Alemanha pela guerra. A humilhação plantou a semente do ressentimento que Hitler saberia explorar.
+          </p>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🌐</span>
+          <div class="topic-title">O Novo Mapa Mundial</div>
+          <p class="topic-text">
+            Quatro impérios ruíram: <strong>Otomano, Austro-Húngaro, Russo e Alemão</strong>. Novos países surgiram da Turquia aos estados bálticos. A Liga das Nações foi criada (proposta pelo presidente Wilson, mas os EUA não aderiram). O mapa da Europa foi redesenhado — criando tensões que explodiram 20 anos depois.
+          </p>
+        </div>
+      </div>
+
+      <div class="img-placeholder" style="height:180px;">
+        <div class="ph-icon">🗺️</div>
+        <div class="ph-label">Infográfico sugerido: Mapas comparativos da Europa antes (1914) e depois (1919) da Primeira Guerra Mundial<br>destacando o colapso dos grandes impérios e o surgimento de novos países</div>
+      </div>
+    </div>
+
+    <!-- GLOSSÁRIO CAP 3 -->
+    <div style="margin-top:40px;">
+      <h4 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--sepia-warm);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Termos-Chave</h4>
+      <div class="glossary-terms">
+        <span class="gloss-term" onclick="openGloss('armisticio')">Armistício</span>
+        <span class="gloss-term" onclick="openGloss('imperialismo')">Imperialismo</span>
+        <span class="gloss-term" onclick="openGloss('pan-slavismo')">Pan-slavismo</span>
+        <span class="gloss-term" onclick="openGloss('substituicao')">Substituição de Importações</span>
+      </div>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz-section" id="quiz3">
+      <div class="quiz-title">✎ Quiz de Fixação</div>
+      <div class="quiz-subtitle">Capítulo III — A Primeira Guerra Mundial</div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">1. A Primeira Guerra Mundial rapidamente se transformou em uma "guerra de trincheiras" porque:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','b','q7')"><span class="quiz-letter">A</span>Os países concordaram previamente em limitar o conflito às zonas de trincheiras para proteger civis.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','b','q7')"><span class="quiz-letter">B</span>O equilíbrio de forças e o poder defensivo das metralhadoras tornaram os ataques frontais suicidas, levando ao impasse.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','b','q7')"><span class="quiz-letter">C</span>Foi uma estratégia deliberada da Alemanha para desgastar economicamente os aliados ao longo do tempo.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q7">✔ Correto! A metralhadora e a artilharia tornavam qualquer avanço em terreno aberto devastadoramente custoso. Os dois lados se entrincheiraram e o front ficou estagnado por anos.</div>
+      </div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">2. O principal reflexo econômico da Primeira Guerra Mundial no Brasil foi:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','c','q8')"><span class="quiz-letter">A</span>Uma grave crise econômica causada pelo bloqueio dos portos brasileiros pela Marinha alemã.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','c','q8')"><span class="quiz-letter">B</span>Um colapso no setor agrário, pois a Europa deixou de importar café e borracha brasileiros.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','c','q8')"><span class="quiz-letter">C</span>Um surto de industrialização, pois a queda nas importações europeias forçou o Brasil a produzir bens manufaturados localmente.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q8">✔ Correto! A escassez de produtos importados funcionou como uma "proteção involuntária" à indústria nascente brasileira, acelerando o processo de substituição de importações.</div>
+      </div>
+
+      <div class="quiz-question">
+        <div class="quiz-q-text">3. O Tratado de Versalhes (1919) é frequentemente apontado como uma das causas da Segunda Guerra Mundial porque:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answerQ(this,'a','a','q9')"><span class="quiz-letter">A</span>Impôs condições tão humilhantes e pesadas à Alemanha que gerou ressentimento profundo, criando terreno fértil para o nazismo.</button>
+          <button class="quiz-option" onclick="answerQ(this,'b','a','q9')"><span class="quiz-letter">B</span>Ignorou completamente a Alemanha nas negociações, permitindo que ela rearmar-se secretamente.</button>
+          <button class="quiz-option" onclick="answerQ(this,'c','a','q9')"><span class="quiz-letter">C</span>Criou a Liga das Nações sem a participação dos EUA, tornando a organização completamente ineficaz desde o início.</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q9">✔ Correto! O historiador John Maynard Keynes chamou o tratado de "paz cartaginesa". A humilhação econômica e territorial da Alemanha criou as condições que Hitler explorou para chegar ao poder em 1933.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSÁRIO GERAL -->
+  <section class="section" id="glossario" style="background:var(--sepia-pale);">
+    <div class="section-header">
+      <div class="chapter-label" style="color:var(--sepia-warm)">Referência Rápida</div>
+      <h2 class="section-title">Glossário Completo</h2>
+      <p class="section-intro">Clique em qualquer termo para ver a definição detalhada.</p>
+    </div>
+    <div class="glossary-terms">
+      <span class="gloss-term" onclick="openGloss('oligarquia')">Oligarquia</span>
+      <span class="gloss-term" onclick="openGloss('coronelismo')">Coronelismo</span>
+      <span class="gloss-term" onclick="openGloss('messianismo')">Messianismo</span>
+      <span class="gloss-term" onclick="openGloss('belle-epoque')">Belle Époque</span>
+      <span class="gloss-term" onclick="openGloss('laissez-faire')">Laissez-faire</span>
+      <span class="gloss-term" onclick="openGloss('aviamento')">Aviamento</span>
+      <span class="gloss-term" onclick="openGloss('vulcanizacao')">Vulcanização</span>
+      <span class="gloss-term" onclick="openGloss('armisticio')">Armistício</span>
+      <span class="gloss-term" onclick="openGloss('imperialismo')">Imperialismo</span>
+      <span class="gloss-term" onclick="openGloss('pan-slavismo')">Pan-slavismo</span>
+      <span class="gloss-term" onclick="openGloss('substituicao')">Substituição de Importações</span>
+      <span class="gloss-term" onclick="openGloss('voto-cabresto')">Voto de Cabresto</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-title">Tempos de Transformação</div>
+    <p>Material didático de História para Ensino Médio e Pré-Vestibular.<br>Capítulos I, II e III — Brasil e Mundo no início do Século XX.</p>
+    <div class="ft-sep"></div>
+    <p style="font-size:12px;opacity:0.6;">Este site é um protótipo educacional. As imagens indicadas devem ser substituídas por fotografias históricas de acervos públicos como Arquivo Nacional, Instituto Moreira Salles e Imperial War Museum.</p>
+  </footer>
+
+</main><!-- /main -->
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MODAL GLOSSÁRIO -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeGloss(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeGloss(null,true)">✕</button>
+    <div class="modal-term" id="modalTerm"></div>
+    <div class="modal-etym" id="modalEtym"></div>
+    <div class="modal-def" id="modalDef"></div>
+  </div>
+</div>
+
+<script>
+// ── GLOSSARY DATA ──
+const glossData = {
+  'oligarquia': {
+    term: 'Oligarquia',
+    etym: 'Do grego: oligos (poucos) + arkhein (governar)',
+    def: 'Sistema político em que o poder é exercido por um pequeno grupo de pessoas, geralmente membros de famílias ricas ou de uma classe social privilegiada. Na Primeira República brasileira, as oligarquias estaduais — especialmente de São Paulo e Minas Gerais — controlavam a política nacional através do coronelismo e do sistema do café com leite.'
+  },
+  'coronelismo': {
+    term: 'Coronelismo',
+    etym: 'De "coronel" — patente da Guarda Nacional concedida a grandes fazendeiros',
+    def: 'Sistema político-social vigente na Primeira República (1889–1930) pelo qual grandes proprietários rurais (coronéis) exerciam controle total sobre a vida política e econômica de suas regiões. O coronel controlava empregos, crédito, segurança — e em troca exigia fidelidade eleitoral. Era o alicerce do voto de cabresto.'
+  },
+  'messianismo': {
+    term: 'Messianismo',
+    etym: 'De "messias" — o ungido, o salvador prometido',
+    def: 'Movimento religioso e social baseado na crença em um líder (o "messias") que trará salvação, justiça ou o fim dos tempos. No Brasil do início do século XX, movimentos messiânicos como Canudos (liderado por Antônio Conselheiro) e o Contestado (José Maria e seus seguidores) surgiam em resposta ao abandono do Estado e às profundas desigualdades sociais do sertão.'
+  },
+  'belle-epoque': {
+    term: 'Belle Époque',
+    etym: 'Francês: "bela época"',
+    def: 'Período que vai aproximadamente de 1870 a 1914, marcado pela prosperidade econômica, avanços tecnológicos (eletricidade, automóvel, cinema) e otimismo cultural nas sociedades ocidentais — especialmente na França. No Brasil, a expressão também se aplica ao período de riqueza das elites durante o ciclo da borracha, evidente em cidades como Manaus e Belém.'
+  },
+  'laissez-faire': {
+    term: 'Laissez-faire',
+    etym: 'Francês: "deixar fazer", "deixar passar"',
+    def: 'Princípio econômico liberal que defende a não-intervenção do Estado na economia. O mercado deveria se regular sozinho, pela lei da oferta e da demanda, sem tarifas, controles de preços ou regulamentações. Era a doutrina dominante na Europa do século XIX e influenciava as políticas econômicas da Primeira República brasileira.'
+  },
+  'aviamento': {
+    term: 'Aviamento',
+    etym: 'De "aviar" — abastecer, fornecer provisões',
+    def: 'Sistema de crédito e troca vigente nos seringais amazônicos durante o ciclo da borracha. O seringalista fornecia ferramentas, alimentos e outros bens ao seringueiro a preços inflacionados, descontando depois da produção. Como os preços eram sempre manipulados contra o seringueiro, a dívida raramente zerava — prendendo o trabalhador ao seringal indefinidamente, numa forma de semi-escravidão por dívida.'
+  },
+  'vulcanizacao': {
+    term: 'Vulcanização',
+    etym: 'De Vulcano — deus romano do fogo',
+    def: 'Processo químico desenvolvido por Charles Goodyear em 1844 que trata o látex com enxofre e calor, tornando a borracha resistente, elástica e durável em diferentes temperaturas. A vulcanização foi o que transformou a borracha natural em material industrial essencial — para pneus, mangueiras, sapatos impermeáveis e centenas de outros produtos — e criou a demanda global que alimentou o ciclo amazônico.'
+  },
+  'armisticio': {
+    term: 'Armistício',
+    etym: 'Do latim: arma (armas) + sistere (parar)',
+    def: 'Acordo formal para cessar as hostilidades militares entre os lados em conflito. Diferente de um tratado de paz definitivo, o armistício é uma suspensão temporária das operações de guerra. O armistício que encerrou a Primeira Guerra Mundial foi assinado em 11 de novembro de 1918, às 11h da manhã — "a décima primeira hora do décimo primeiro dia do décimo primeiro mês".'
+  },
+  'imperialismo': {
+    term: 'Imperialismo',
+    etym: 'Do latim: imperium (poder, comando)',
+    def: 'Política de expansão territorial, econômica e cultural de uma nação sobre outras, geralmente mais fracas. No final do século XIX, as potências europeias disputavam colônias na África e na Ásia em busca de matérias-primas, mercados consumidores e prestígio nacional. Essa corrida colonial foi uma das principais causas das tensões que levaram à Primeira Guerra Mundial.'
+  },
+  'pan-slavismo': {
+    term: 'Pan-slavismo',
+    etym: 'Do grego: pan (tudo) + eslavo (povo eslavo)',
+    def: 'Movimento político e cultural que defendia a união ou solidariedade entre todos os povos de origem eslava (russos, sérvios, croatas, poloneses, tchecos, búlgaros, etc.). A Rússia usava o pan-slavismo para justificar sua interferência nos Bálcãs, apoiando os sérvios contra o domínio austro-húngaro — criando uma das principais tensões que contribuíram para o estopim da Primeira Guerra Mundial.'
+  },
+  'substituicao': {
+    term: 'Substituição de Importações',
+    etym: 'Termo técnico da teoria econômica do desenvolvimento',
+    def: 'Estratégia ou processo pelo qual um país passa a produzir internamente bens que antes importava. No Brasil, a Primeira Guerra Mundial forçou este processo ao interromper o fornecimento de manufaturados europeus. Empresários, principalmente paulistas, investiram em indústrias nacionais. Este processo se intensificaria nas décadas seguintes, especialmente no governo Vargas.'
+  },
+  'voto-cabresto': {
+    term: 'Voto de Cabresto',
+    etym: 'De "cabresto" — a corda usada para prender animais pelo focinho',
+    def: 'Prática eleitoral da Primeira República pela qual o coronel determinava o voto de seus dependentes — trabalhadores, meeiros, agregados. Sem voto secreto e com alta taxa de analfabetismo, o eleitor era conduzido às urnas como um animal preso. Completava o sistema a fraude eleitoral chamada "bico de pena" — em que os próprios cabos eleitorais falsificavam os resultados.'
+  }
+};
+
+function openGloss(key) {
+  const d = glossData[key];
+  if(!d) return;
+  document.getElementById('modalTerm').textContent = d.term;
+  document.getElementById('modalEtym').textContent = d.etym;
+  document.getElementById('modalDef').textContent = d.def;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeGloss(e, force) {
+  if(force || (e && e.target === document.getElementById('modalOverlay'))) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// ── QUIZ LOGIC ──
+function answerQ(btn, chosen, correct, qId) {
+  const siblings = btn.closest('.quiz-options').querySelectorAll('.quiz-option');
+  siblings.forEach(s => {
+    s.classList.add('disabled');
+    const ltr = s.querySelector('.quiz-letter').textContent.toLowerCase();
+    if(ltr === correct) s.classList.add('correct');
+    else if(ltr === chosen && chosen !== correct) s.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb-' + qId);
+  if(fb) {
+    fb.classList.add('show');
+    fb.classList.add(chosen === correct ? 'ok' : 'err');
+    if(chosen !== correct) {
+      fb.textContent = '✗ Não é essa. A resposta correta está destacada em verde. Reveja o conteúdo e tente entender a diferença!';
+    }
+  }
+}
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ── SCROLL TOP ──
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  if(window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if(l.getAttribute('href') === '#' + cur) l.classList.add('active');
+  });
+});
+</script>
+</body>
+      </html>
